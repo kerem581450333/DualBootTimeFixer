@@ -52,7 +52,7 @@ public class MainForm : Form
         toggleButton = new Button { Text = "Toggle UTC", AutoSize = true };
         refreshButton = new Button { Text = "Refresh", AutoSize = true };
         timezoneComboBox = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = 520 };
-        applyTimeZoneButton = new Button { Text = "Apply Time Zone", AutoSize = true };
+        applyTimeZoneButton = new Button { Text = "Apply and Fix Time", AutoSize = true };
 
         enableButton.Click += (sender, args) => RunAction(() => AppLogicSetUtc(true), "UTC mode enabled.");
         disableButton.Click += (sender, args) => RunAction(() => AppLogicSetUtc(false), "UTC mode disabled.");
@@ -156,8 +156,10 @@ public class MainForm : Form
 
         try
         {
+            AppLogicEnsureAdmin();
             AppLogicSetTimeZone(timeZoneId);
-            MessageBox.Show($"Time zone set to {timeZoneId}.", "DualBootTimeFixer", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            AppLogicSetUtc(true);
+            MessageBox.Show($"Time zone set to {timeZoneId} and UTC mode enabled to fix the clock.", "DualBootTimeFixer", MessageBoxButtons.OK, MessageBoxIcon.Information);
             LoadStatus();
         }
         catch (Exception ex)

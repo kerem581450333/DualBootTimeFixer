@@ -27,7 +27,9 @@ Launch the app without command-line arguments to open a window with:
 - enable / disable / toggle buttons
 - current Windows time zone display
 - a selector for available time zones
-- an Apply Time Zone button to update the system timezone
+- an Apply and Fix Time button to update the system timezone and enable UTC hardware clock mode
+
+When selecting a time zone, click `Apply and Fix Time` to set the Windows time zone and automatically enable UTC mode for the hardware clock, which fixes common dual-boot clock issues.
 
 ## Build
 
